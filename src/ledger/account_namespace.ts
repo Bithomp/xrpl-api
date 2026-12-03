@@ -8,6 +8,8 @@ import { removeUndefined } from "../common";
 
 export interface GetAccountNamespaceOptions {
   ledgerIndex?: LedgerIndex;
+  /** Cursor from the previous page. Pass that response's ledger_index as ledgerIndex. */
+  marker?: string;
 }
 
 /**
@@ -35,7 +37,7 @@ export async function getAccountNamespace(
   namespaceId: string,
   options: GetAccountNamespaceOptions = {}
 ): Promise<HookNamespaceResponse | ErrorResponse> {
-  const connection: any = Client.findConnection();
+  const connection: any = Client.findConnectionByLedger(options.ledgerIndex);
   if (!connection) {
     throw new Error("There is no connection");
   }
@@ -45,6 +47,7 @@ export async function getAccountNamespace(
     account,
     namespace_id: namespaceId,
     ledger_index: options.ledgerIndex || "validated",
+    marker: options.marker,
   });
 
   if (!response) {

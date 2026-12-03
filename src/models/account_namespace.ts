@@ -11,13 +11,11 @@ export interface HookNamespaceEntry {
 
 export interface HookNamespaceResponse {
   /**
-   * Unique Address of the account this request corresponds to. This is the
-   * "perspective account" for purpose of the trust lines.
+   * Account that owns the Hook State entries.
    */
   account: string;
   /**
-   * Array of trust line objects. If the number of trust lines is large, only
-   * returns up to the limit at a time.
+   * Hook State entries for this page.
    */
   namespace_entries: HookNamespaceEntry[];
   /**
@@ -30,6 +28,10 @@ export interface HookNamespaceResponse {
    * this data.
    */
   ledger_index?: number;
+  ledger_hash?: string;
+
+  /** Cursor for the next page, when more entries are available. */
+  marker?: string;
 
   namespace_id?: string;
 
