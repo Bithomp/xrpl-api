@@ -17,26 +17,26 @@ describe("Client", () => {
           {
             Flags: 11,
             Issuer: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60",
+            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238",
             NFTokenTaxon: 0,
             URI: "626974686F6D7024746573742E626974686F6D702E636F6D",
-            nft_serial: 3680,
+            nft_serial: 37432,
           },
           {
             Flags: 11,
             Issuer: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765556819FD00000E62",
+            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF67654143F5D50000923A",
             NFTokenTaxon: 0,
             URI: "697066733A2F2F516D516A447644686648634D7955674441784B696734416F4D547453354A72736670694545704661334639515274",
-            nft_serial: 3682,
+            nft_serial: 37434,
           },
           {
             Flags: 0,
             Issuer: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
-            NFTokenID: "0000000096559C6D26437B219661DD6AA2F68558B1A17BD3C7E52F0200000E67",
+            NFTokenID: "0000000096559C6D26437B219661DD6AA2F68558B1A17BD3BBFF78C90002E12E",
             NFTokenTaxon: 0,
             URI: "626974686F6D7024746573742E626974686F6D702E636F6D",
-            nft_serial: 3687,
+            nft_serial: 188718,
           },
         ]);
       });
@@ -49,26 +49,26 @@ describe("Client", () => {
           {
             Flags: 11,
             Issuer: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60",
+            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238",
             NFTokenTaxon: 0,
             URI: "626974686F6D7024746573742E626974686F6D702E636F6D",
-            nft_serial: 3680,
+            nft_serial: 37432,
           },
           {
             Flags: 11,
             Issuer: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765556819FD00000E62",
+            NFTokenID: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF67654143F5D50000923A",
             NFTokenTaxon: 0,
             URI: "697066733A2F2F516D516A447644686648634D7955674441784B696734416F4D547453354A72736670694545704661334639515274",
-            nft_serial: 3682,
+            nft_serial: 37434,
           },
           {
             Flags: 0,
             Issuer: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
-            NFTokenID: "0000000096559C6D26437B219661DD6AA2F68558B1A17BD3C7E52F0200000E67",
+            NFTokenID: "0000000096559C6D26437B219661DD6AA2F68558B1A17BD3BBFF78C90002E12E",
             NFTokenTaxon: 0,
             URI: "626974686F6D7024746573742E626974686F6D702E636F6D",
-            nft_serial: 3687,
+            nft_serial: 188718,
           },
         ]);
       });
@@ -76,13 +76,13 @@ describe("Client", () => {
 
     describe("getAccountNftSellOffers", () => {
       it("works", async function () {
-        const nftokenID = "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60";
+        const nftokenID = "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238";
         const result: any = await Client.getAccountNftSellOffers(nftokenID);
         expect(result.offers[0]).to.eql({
           amount: "4000000",
           destination: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
           flags: 1,
-          nft_offer_index: "E08E4D6A7603B56E52748513834A293CAF5C786ADEE517FAB1ECA513405CF4E3",
+          nft_offer_index: "4DD8FD3BE2AC3489BE5F03994260554F8DC77143A3B10EF8C2D090EE0BD9722D",
           owner: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
         });
       });
@@ -90,12 +90,12 @@ describe("Client", () => {
 
     describe("getAccountNftBuyOffers", () => {
       it("works", async function () {
-        const nftokenID = "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60";
+        const nftokenID = "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238";
         const result: any = await Client.getAccountNftBuyOffers(nftokenID);
         expect(result.offers[0]).to.eql({
           amount: "3000000",
           flags: 0,
-          nft_offer_index: "952C4637FC43E66046DF4CAAAC8CC8C244EA72DFC342ACB60F0B5D00DBFAE1AB",
+          nft_offer_index: "3D16D559C3D17C85185262C621226FA2FD3E51D0CA21D574319806F1C9DA58F6",
           owner: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
         });
       });

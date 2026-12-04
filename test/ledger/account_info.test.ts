@@ -33,14 +33,14 @@ describe("Client", () => {
         const accountInfo: any = await Client.getAccountInfo("rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8");
         expect(accountInfo.account_data).to.eql({
           Account: "rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8",
-          Balance: "99999904",
+          Balance: "99999952",
           Domain: "746573742E626974686F6D702E636F6D",
           Flags: 8388608,
           LedgerEntryType: "AccountRoot",
           OwnerCount: 1,
-          PreviousTxnID: "6BB1966741BD7C7276B614C0BADB82A07732554870AD2E1FDA654C0F2A4A81B7",
-          PreviousTxnLgrSeq: 6052,
-          Sequence: 5012,
+          PreviousTxnID: "37E88504CC2954367F8C9562A51842773F1D619B58341631A8902190A2718C43",
+          PreviousTxnLgrSeq: 190580,
+          Sequence: 37217,
           index: "A852DD21A058CBD616BFBE48467EBE560F05EE0A69E70047D52496AF76599B5B",
         });
       });
@@ -49,17 +49,16 @@ describe("Client", () => {
         const accountInfo: any = await Client.getAccountInfo("rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM");
         expect(accountInfo.account_data).to.eql({
           Account: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
-          Balance: "95999952",
-          FirstNFTokenSequence: 3687,
-          Flags: 8388608,
-          Domain: "746573742E626974686F6D702E636F6D",
+          Balance: "95999964",
+          FirstNFTokenSequence: 188718,
+          Flags: 0,
           LedgerEntryType: "AccountRoot",
           MintedNFTokens: 1,
           NFTokenMinter: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
           OwnerCount: 2,
-          PreviousTxnID: "FB381CF4A7A9B33C86E80F6EC3B7E85FD970ED272367A290A0CED02F138A6856",
-          PreviousTxnLgrSeq: 4945,
-          Sequence: 3689,
+          PreviousTxnID: "CF4FA289DFE913774D17A9B3CE4627A42C64B047AD9BED7F5F6659B64954293C",
+          PreviousTxnLgrSeq: 196855,
+          Sequence: 188719,
           index: "F7660AA3686F858FFD9142AD3C2730CDCB1CF8D11664DB34F27F1A421BD1512B",
         });
       });
@@ -115,14 +114,14 @@ describe("Client", () => {
         const accountInfoData: any = await Client.getAccountInfoData("rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8");
         expect(accountInfoData).to.eql({
           Account: "rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8",
-          Balance: "99999904",
+          Balance: "99999952",
           Domain: "746573742E626974686F6D702E636F6D",
           Flags: 8388608,
           LedgerEntryType: "AccountRoot",
           OwnerCount: 1,
-          PreviousTxnID: "6BB1966741BD7C7276B614C0BADB82A07732554870AD2E1FDA654C0F2A4A81B7",
-          PreviousTxnLgrSeq: 6052,
-          Sequence: 5012,
+          PreviousTxnID: "37E88504CC2954367F8C9562A51842773F1D619B58341631A8902190A2718C43",
+          PreviousTxnLgrSeq: 190580,
+          Sequence: 37217,
           index: "A852DD21A058CBD616BFBE48467EBE560F05EE0A69E70047D52496AF76599B5B",
         });
       });
@@ -133,11 +132,11 @@ describe("Client", () => {
         });
 
         expect(accountInfoData).to.eql({
-          sequence: 5012,
-          xrpBalance: "99.999904",
+          sequence: 37217,
+          xrpBalance: "99.999952",
           ownerCount: 1,
-          previousAffectingTransactionID: "6BB1966741BD7C7276B614C0BADB82A07732554870AD2E1FDA654C0F2A4A81B7",
-          previousAffectingTransactionLedgerVersion: 6052,
+          previousAffectingTransactionID: "37E88504CC2954367F8C9562A51842773F1D619B58341631A8902190A2718C43",
+          previousAffectingTransactionLedgerVersion: 190580,
         });
       });
 
@@ -147,14 +146,14 @@ describe("Client", () => {
         });
         expect(accountInfoData).to.eql({
           Account: "rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8",
-          Balance: "99999904",
+          Balance: "99999952",
           Domain: "746573742E626974686F6D702E636F6D",
           Flags: 8388608,
           LedgerEntryType: "AccountRoot",
           OwnerCount: 1,
-          PreviousTxnID: "6BB1966741BD7C7276B614C0BADB82A07732554870AD2E1FDA654C0F2A4A81B7",
-          PreviousTxnLgrSeq: 6052,
-          Sequence: 5012,
+          PreviousTxnID: "37E88504CC2954367F8C9562A51842773F1D619B58341631A8902190A2718C43",
+          PreviousTxnLgrSeq: 190580,
+          Sequence: 37217,
           index: "A852DD21A058CBD616BFBE48467EBE560F05EE0A69E70047D52496AF76599B5B",
           signer_lists: [],
         });

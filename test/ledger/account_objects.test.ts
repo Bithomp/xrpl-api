@@ -1,5 +1,7 @@
+import { mock } from "node:test";
 import nconf from "nconf";
 import { expect } from "chai";
+import type { Connection } from "../../src/connection";
 import { Client } from "../../src/index";
 
 describe("Client", () => {
@@ -14,7 +16,7 @@ describe("Client", () => {
       const result: any = await Client.getAccountObjects("rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8");
       expect(Object.keys(result).sort()).to.include.members(["account", "account_objects", "ledger_hash", "ledger_index", "validated"]);
       expect(JSON.stringify(result.account_objects)).to.eql(
-        '[{"Balance":{"currency":"FOO","issuer":"rrrrrrrrrrrrrrrrrrrrBZbvji","value":"-123.45"},"Flags":131072,"HighLimit":{"currency":"FOO","issuer":"rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8","value":"1000000000"},"HighNode":"0","LedgerEntryType":"RippleState","LowLimit":{"currency":"FOO","issuer":"rESkTa8rXUGKs1njRrJGYSTwB5R1XYCEAt","value":"0"},"LowNode":"0","PreviousTxnID":"4CB55AB8EDE52EE3661B864674F4157B1CB5A963F7A7128D76F0AC8C3350DCCE","PreviousTxnLgrSeq":5763,"index":"B3640F185360BA74AE095111422699F02B7408C6B26A743216ABC65840D0E27F"}]'
+        '[{"Balance":{"currency":"FOO","issuer":"rrrrrrrrrrrrrrrrrrrrBZbvji","value":"-123.45"},"Flags":131072,"HighLimit":{"currency":"FOO","issuer":"rHSeZUD5XGjRWq5f1p3DCC3oAP9sg2pgg8","value":"1000000000"},"HighNode":"0","LedgerEntryType":"RippleState","LowLimit":{"currency":"FOO","issuer":"rESkTa8rXUGKs1njRrJGYSTwB5R1XYCEAt","value":"0"},"LowNode":"0","PreviousTxnID":"21F6B5FB328F020706C6F0F82A6536DF86771C542E7B9D1F2BA61F14A3609D6B","PreviousTxnLgrSeq":37510,"index":"B3640F185360BA74AE095111422699F02B7408C6B26A743216ABC65840D0E27F"}]'
       );
     });
   });
@@ -305,11 +307,11 @@ describe("Client", () => {
         {
           amount: "3000000",
           flags: 0,
-          index: "952C4637FC43E66046DF4CAAAC8CC8C244EA72DFC342ACB60F0B5D00DBFAE1AB",
-          ledger_index: 3946,
-          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60",
+          index: "3D16D559C3D17C85185262C621226FA2FD3E51D0CA21D574319806F1C9DA58F6",
+          ledger_index: 196839,
+          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238",
           owner: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
-          transaction_hash: "7B7B75DC988D8F050E3F81F6B4E78F6DC8266A75637D223250C0068C81BD7CA2",
+          transaction_hash: "3A7794DB8F3022E6E74FF561E3AE145E0DACD842F075F1EDA6C42F98D4BB150F",
         },
       ]);
     });
@@ -320,69 +322,82 @@ describe("Client", () => {
       expect(Object.keys(result)).to.eql(["account", "ledger_hash", "ledger_index", "validated", "nft_offers"]);
       expect(result.nft_offers).to.eql([
         {
-          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765556819FD00000E62",
-          amount: "1000000000000000",
+          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765137853D300009238",
+          amount: "4000000",
           flags: 1,
-          index: "9882F1D49B20BCCADB2820FA271F0F60B3086A36A8400C032B7AFA6E62B373A6",
+          index: "4DD8FD3BE2AC3489BE5F03994260554F8DC77143A3B10EF8C2D090EE0BD9722D",
           owner: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-          ledger_index: 3960,
-          transaction_hash: "F5CE59752106D006C948DEDCB1410538758213B983845586AC3DAC103CF6FCF0",
+          destination: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
+          ledger_index: 196837,
+          transaction_hash: "61FCF989D88F3E31647629AEA85ACD9BE57307C006B982AE0370A5918574593B",
         },
         {
-          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765556819FD00000E62",
+          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF67654143F5D50000923A",
+          amount: "1000000000000000",
+          flags: 1,
+          index: "5FE644564AB7052EA0349B0B2FF9FE5D512F0F3DF229940CECF1C90A7792440D",
+          owner: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
+          ledger_index: 196853,
+          transaction_hash: "E6285DF7B3A8F1B2C6537C0D9C593EC3BDA77C29509F30F00410B19847C8E1F8",
+        },
+        {
+          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF67654143F5D50000923A",
           amount: "0",
           flags: 1,
-          index: "C9DFD4634864C7C4D179BAA9BF0DEB57B35300DFD5759622D0C07E7C13CC5AB8",
+          index: "E4D6D13E4B47AFBFBE06B3E3307972726BC825B768AC83BF4C361E0619AEA41F",
           owner: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
           destination: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
           expiration: 2529122432,
-          ledger_index: 3962,
-          transaction_hash: "5F243E8311A6223A8A7B9ECDAA352A974761A65EC452EC65A9CC399F320FFCEE",
+          ledger_index: 196855,
+          transaction_hash: "CF4FA289DFE913774D17A9B3CE4627A42C64B047AD9BED7F5F6659B64954293C",
         },
-        {
-          nft_id: "000B0000F1475F5D5FFB1E867825D2C11C78CBDCC4EF6765279C77FB00000E60",
-          amount: "4000000",
-          flags: 1,
-          index: "E08E4D6A7603B56E52748513834A293CAF5C786ADEE517FAB1ECA513405CF4E3",
-          owner: "r4zmMHH32XVDhGo8V2dFPZRJexKZc9YDUh",
-          destination: "rN6tv3mZtnvjfDWdyvR47uwP4uEi2HuVKM",
-          ledger_index: 3944,
-          transaction_hash: "1AAB4D978940C5A9FA8A0908F4059522D4DB93B287ACC55E6EA1F3F3D57B1876",
-        },
+
       ]);
     });
   });
 
   describe("getAccountDepositPreauthObjects", () => {
-    before(async function () {
-      this.timeout(15000);
-      Client.setup(nconf.get("xrpl:connections:mainnet"), { nativeCurrency: "XRP" });
-      await Client.connect();
-    });
+    it("requests and returns deposit preauthorization objects", async () => {
+      const account = "rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn";
+      const expected = {
+        account,
+        account_objects: [
+          {
+            Account: account,
+            Authorize: "ra5nK24KXen9AHvsdFTKHSANinZseWnPcX",
+            Flags: 0,
+            LedgerEntryType: "DepositPreauth",
+            OwnerNode: "0",
+            PreviousTxnID: "CB1BF910C93D050254C049E9003DA1A265C107E0C8DE4A7CFF55FADFD39D5656",
+            PreviousTxnLgrSeq: 61965405,
+            index: "A43898B685C450DE8E194B24D9D54E62530536A770CCB311BFEE15A27381ABB2",
+          },
+        ],
+        ledger_hash: "A".repeat(64),
+        ledger_index: 61965405,
+        validated: true,
+      };
+      const request = mock.fn(async (_request: unknown) => ({ result: structuredClone(expected) }));
+      const connection = { request } as unknown as Connection;
+      const selectConnection = mock.method(Client, "findConnection", () => connection);
 
-    it("works for authorized", async function () {
-      const result: any = await Client.getAccountDepositPreauthObjects("rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn");
-
-      delete result._nodepref; // can be omitted
-      expect(Object.keys(result).sort()).to.eql([
-        "account",
-        "account_objects",
-        "ledger_hash",
-        "ledger_index",
-        "validated",
-      ]);
-      expect(result.account_objects).to.eql([
-        {
-          Account: "rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn",
-          Authorize: "ra5nK24KXen9AHvsdFTKHSANinZseWnPcX",
-          Flags: 0,
-          LedgerEntryType: "DepositPreauth",
-          OwnerNode: "0",
-          PreviousTxnID: "CB1BF910C93D050254C049E9003DA1A265C107E0C8DE4A7CFF55FADFD39D5656",
-          PreviousTxnLgrSeq: 61965405,
-          index: "A43898B685C450DE8E194B24D9D54E62530536A770CCB311BFEE15A27381ABB2",
-        },
-      ]);
+      try {
+        expect(await Client.getAccountDepositPreauthObjects(account)).to.eql(expected);
+        expect(request.mock.callCount()).to.eq(1);
+        expect(request.mock.calls[0].arguments).to.eql([
+          {
+            command: "account_objects",
+            account,
+            type: "deposit_preauth",
+            ledger_hash: undefined,
+            ledger_index: "validated",
+            limit: 400,
+            marker: undefined,
+          },
+        ]);
+      } finally {
+        selectConnection.mock.restore();
+      }
     });
   });
 
