@@ -18,10 +18,53 @@ export function normalizeMPTokensPreviousFields(meta: any, tx: any): void {
     normalizeMPTokensPreviousFieldsConfidentialMPTConvert(meta);
   } else if (tx.TransactionType === "LoanPay") {
     normalizeMPTokensPreviousFieldsLoanPay(meta, tx);
+  } else if (tx.TransactionType === "LoanBrokerDelete") {
+    normalizeMPTokensPreviousFieldsLoanBrokerDelete(meta, tx);
   } else if (tx.TransactionType === "VaultWithdraw") {
     normalizeMPTokensPreviousFieldsVaultWithdraw(meta, tx);
   } else if (TRANSFER_TRANSACTION_TYPES.includes(tx.TransactionType)) {
     normalizeMPTokensPreviousFieldsTransfer(meta, tx);
+  }
+}
+
+function normalizeMPTokensPreviousFieldsLoanBrokerDelete(meta: any, tx: any): void {
+  if (!tx.LoanBrokerID) {
+    return;
+  }
+
+  const nodes = meta.AffectedNodes ?? [];
+  const broker = nodes.find(
+    ({ DeletedNode: node }: any) => node?.LedgerEntryType === "LoanBroker" && node.LedgerIndex === tx.LoanBrokerID
+  )?.DeletedNode.FinalFields;
+  if (!broker?.Account || !broker.Owner || broker.Owner !== tx.Account) {
+    return;
+  }
+
+  const coverToken = nodes.find(
+    ({ DeletedNode: node }: any) => node?.LedgerEntryType === "MPToken" && node.FinalFields?.Account === broker.Account
+  )?.DeletedNode;
+  const issuanceID = coverToken?.FinalFields.MPTokenIssuanceID;
+  const coverAmount = coverToken?.PreviousFields?.MPTAmount;
+  if (!issuanceID || coverAmount === undefined || String(coverAmount) === "0") {
+    return;
+  }
+
+  const recipientToken = nodes.find(
+    ({ ModifiedNode: node }: any) =>
+      node?.LedgerEntryType === "MPToken" &&
+      node.FinalFields?.Account === broker.Owner &&
+      node.FinalFields.MPTokenIssuanceID === issuanceID
+  )?.ModifiedNode;
+  if (
+    recipientToken &&
+    String(recipientToken.FinalFields.MPTAmount) === String(coverAmount) &&
+    recipientToken.PreviousFields?.MPTAmount === undefined &&
+    recipientToken.PreviousFields?.LockedAmount === undefined
+  ) {
+    // The full cover is returned without a transfer fee. If the recipient's
+    // final balance equals the debit, the omitted previous balance was zero.
+    recipientToken.PreviousFields ??= {};
+    recipientToken.PreviousFields.MPTAmount = "0";
   }
 }
 

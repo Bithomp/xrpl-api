@@ -164,6 +164,51 @@ describe("Models", () => {
       }
     });
 
+    describe("LoanBrokerDelete", () => {
+      const loadTransaction = () => structuredClone(require("../examples/responses/LoanBrokerDelete.json"));
+      const broker = "rasj4yXL45PkUqPp7v883aiPWapCehFoSa";
+      const issuance = "000414D44A93A124B4C1DD9765CE22BABEEFDE715AC10747";
+      const recipientToken = (tx: any) =>
+        tx.meta.AffectedNodes.find(
+          (entry: any) =>
+            entry.ModifiedNode?.LedgerEntryType === "MPToken" && entry.ModifiedNode.FinalFields.Account === tx.Account
+        );
+      const expectChanges = (tx: any) => {
+        expect(Models.parseBalanceChanges(tx.meta, MAINNET_NATIVE_CURRENCY, tx)).to.eql({
+          [broker]: [{ mpt_issuance_id: issuance, value: "-5000" }],
+          [tx.Account]: [
+            { currency: "XRP", value: "-0.000001" },
+            { mpt_issuance_id: issuance, value: "5000" },
+          ],
+        });
+      };
+
+      it("credits returned cover when the previous zero balance is omitted", () => {
+        const tx = loadTransaction();
+        expectChanges(tx);
+      });
+
+      it("preserves a nonzero previous recipient balance", () => {
+        const tx = loadTransaction();
+        const token = recipientToken(tx).ModifiedNode;
+        token.PreviousFields.MPTAmount = "2000";
+        token.FinalFields.MPTAmount = "7000";
+
+        expectChanges(tx);
+        expect(token.PreviousFields.MPTAmount).to.equal("2000");
+      });
+
+      it("credits cover when the owner holding is created in the transaction", () => {
+        const tx = loadTransaction();
+        const entry = recipientToken(tx);
+        const { FinalFields, LedgerIndex, LedgerEntryType } = entry.ModifiedNode;
+        entry.CreatedNode = { LedgerIndex, LedgerEntryType, NewFields: FinalFields };
+        delete entry.ModifiedNode;
+
+        expectChanges(tx);
+      });
+    });
+
     it("parses for EscrowCreate", function () {
       const tx = require("../examples/responses/transaction/C44F2EB84196B9AD820313DBEBA6316A15C9A2D35787579ED172B87A30131DA7.json");
       const result: any = Models.parseBalanceChanges(tx.meta);

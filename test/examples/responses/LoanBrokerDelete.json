@@ -1,0 +1,151 @@
+{
+  "Account": "r1nKdmL5e5CZm2CnH8bWH8PouzChSgVrn",
+  "Fee": "1",
+  "LoanBrokerID": "53EF76521DBAF9C04A0F8BE3FFD85A2A96BB4F338C29AA14E104E7640FE7D1C5",
+  "Sequence": 267483,
+  "SigningPubKey": "023AB64F445DBF2187CB05CB86652E0F9795B15CEC60126ED242F457B3581F88B1",
+  "TransactionType": "LoanBrokerDelete",
+  "TxnSignature": "3045022100C8F6DAAA16AB0C3E6BB4FDA56C145873DD2D39C429F5D99F1DD8404B4086974402207CA5B0C0172DCDC669BD427479E3D87BF4DCEAA5E3390C93DCD0E3B7603E8129",
+  "ctid": "C00414FE00010002",
+  "date": 849794560,
+  "hash": "E8E06AD1329BB572C69089966EC9648B510F3BEC63C139707762F3C294DEF1AB",
+  "inLedger": 267518,
+  "ledger_index": 267518,
+  "meta": {
+    "AffectedNodes": [
+      {
+        "ModifiedNode": {
+          "FinalFields": {
+            "Flags": 0,
+            "Owner": "r1nKdmL5e5CZm2CnH8bWH8PouzChSgVrn",
+            "RootIndex": "1DAE2B626EC87C25C22FD4035F0877CFB560DF6209B7279E8B95EEEA7D644A04"
+          },
+          "LedgerEntryType": "DirectoryNode",
+          "LedgerIndex": "1DAE2B626EC87C25C22FD4035F0877CFB560DF6209B7279E8B95EEEA7D644A04",
+          "PreviousTxnID": "8B8433D82904F9BDDA160B69EF2DC07608BBAC257AF3A67BF6C43CD9D4323344",
+          "PreviousTxnLgrSeq": 267512
+        }
+      },
+      {
+        "DeletedNode": {
+          "FinalFields": {
+            "Account": "rasj4yXL45PkUqPp7v883aiPWapCehFoSa",
+            "Flags": 0,
+            "MPTokenIssuanceID": "000414D44A93A124B4C1DD9765CE22BABEEFDE715AC10747",
+            "OwnerNode": "0",
+            "PreviousTxnID": "78EFB39E44AEA781BBC501FAF6AB7518638CC033884491439F57490856EF0BD9",
+            "PreviousTxnLgrSeq": 267508
+          },
+          "LedgerEntryType": "MPToken",
+          "LedgerIndex": "256E0AB4B0297154FAEBFEF9D2A977FC1F03FE331F043860E5D0A86352A20461",
+          "PreviousFields": {
+            "MPTAmount": "5000"
+          }
+        }
+      },
+      {
+        "ModifiedNode": {
+          "FinalFields": {
+            "Account": "r1nKdmL5e5CZm2CnH8bWH8PouzChSgVrn",
+            "Balance": "39999990",
+            "Flags": 0,
+            "OwnerCount": 4,
+            "Sequence": 267484
+          },
+          "LedgerEntryType": "AccountRoot",
+          "LedgerIndex": "2A8B6148FA5BE9455CFE7901761084E8DFE91B5B295261ED2632097B4CF6644A",
+          "PreviousFields": {
+            "Balance": "39999991",
+            "OwnerCount": 6,
+            "Sequence": 267483
+          },
+          "PreviousTxnID": "41D1A127A27029C22986A1FF62538068A0090ECE9F51E0DB06FCFBA0A2912F52",
+          "PreviousTxnLgrSeq": 267514
+        }
+      },
+      {
+        "DeletedNode": {
+          "FinalFields": {
+            "Account": "rasj4yXL45PkUqPp7v883aiPWapCehFoSa",
+            "CoverAvailable": "5000",
+            "Flags": 0,
+            "LoanSequence": 1,
+            "Owner": "r1nKdmL5e5CZm2CnH8bWH8PouzChSgVrn",
+            "OwnerNode": "0",
+            "PreviousTxnID": "78EFB39E44AEA781BBC501FAF6AB7518638CC033884491439F57490856EF0BD9",
+            "PreviousTxnLgrSeq": 267508,
+            "Sequence": 267476,
+            "VaultID": "1ED72DC45F3C0E91FEBE3AF09E56864E0FA28D135E2F6C01A9D8DCBF5D0D6C85",
+            "VaultNode": "0"
+          },
+          "LedgerEntryType": "LoanBroker",
+          "LedgerIndex": "53EF76521DBAF9C04A0F8BE3FFD85A2A96BB4F338C29AA14E104E7640FE7D1C5"
+        }
+      },
+      {
+        "DeletedNode": {
+          "FinalFields": {
+            "Flags": 0,
+            "Owner": "rasj4yXL45PkUqPp7v883aiPWapCehFoSa",
+            "PreviousTxnID": "21D42891A5D1EEA95F78F8A97EEDA3C7C00180ED52529E5807BCF9FACF1AA792",
+            "PreviousTxnLgrSeq": 267507,
+            "RootIndex": "5B7E466BCB36A7A8E08E75701168FABCB39D8CA2493219F4C62C1503904D4FC5"
+          },
+          "LedgerEntryType": "DirectoryNode",
+          "LedgerIndex": "5B7E466BCB36A7A8E08E75701168FABCB39D8CA2493219F4C62C1503904D4FC5"
+        }
+      },
+      {
+        "ModifiedNode": {
+          "FinalFields": {
+            "Flags": 0,
+            "Owner": "rNyBTipfsb1XFHQVjtXwnkwf4JzeNqGFpU",
+            "RootIndex": "7FA6AD195598ECA8BF0681FCD9AB1D82228DF067A5859D4928C1F388325496D3"
+          },
+          "LedgerEntryType": "DirectoryNode",
+          "LedgerIndex": "7FA6AD195598ECA8BF0681FCD9AB1D82228DF067A5859D4928C1F388325496D3",
+          "PreviousTxnID": "21D42891A5D1EEA95F78F8A97EEDA3C7C00180ED52529E5807BCF9FACF1AA792",
+          "PreviousTxnLgrSeq": 267507
+        }
+      },
+      {
+        "ModifiedNode": {
+          "FinalFields": {
+            "Account": "r1nKdmL5e5CZm2CnH8bWH8PouzChSgVrn",
+            "Flags": 2,
+            "MPTAmount": "5000",
+            "MPTokenIssuanceID": "000414D44A93A124B4C1DD9765CE22BABEEFDE715AC10747",
+            "OwnerNode": "0"
+          },
+          "LedgerEntryType": "MPToken",
+          "LedgerIndex": "D53B7C019F646114087E0C1B8ED6739CFE4E399C4738E465AFD3F2D733D3A673",
+          "PreviousFields": {},
+          "PreviousTxnID": "F8234D05E2059C297DD18D608FBBC57852DCEF1B9D8C3454B71CAE674EE1D440",
+          "PreviousTxnLgrSeq": 267516
+        }
+      },
+      {
+        "DeletedNode": {
+          "FinalFields": {
+            "Account": "rasj4yXL45PkUqPp7v883aiPWapCehFoSa",
+            "Balance": "0",
+            "Flags": 26214400,
+            "LoanBrokerID": "53EF76521DBAF9C04A0F8BE3FFD85A2A96BB4F338C29AA14E104E7640FE7D1C5",
+            "OwnerCount": 0,
+            "PreviousTxnID": "21D42891A5D1EEA95F78F8A97EEDA3C7C00180ED52529E5807BCF9FACF1AA792",
+            "PreviousTxnLgrSeq": 267507,
+            "Sequence": 0
+          },
+          "LedgerEntryType": "AccountRoot",
+          "LedgerIndex": "E7E704ABDD3F9C68C5C223E2A3FF3CCFFE1264B6586C1FEAE1CE46D4D1F243DA",
+          "PreviousFields": {
+            "OwnerCount": 1
+          }
+        }
+      }
+    ],
+    "TransactionIndex": 1,
+    "TransactionResult": "tesSUCCESS"
+  },
+  "validated": true
+}
