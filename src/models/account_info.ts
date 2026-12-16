@@ -186,7 +186,7 @@ export interface AccountSignerListResponse {
   signer_lists?: LedgerEntry.SignerList[];
 }
 
-export interface AccountInfoDataResponse extends LedgerEntry.AccountRoot, AccountSignerListResponse {}
+export interface AccountInfoDataResponse extends LedgerEntry.AccountRoot, AccountSignerListResponse { }
 
 export interface AccountFieldsInterface {
   blackholed?: boolean;
@@ -200,7 +200,7 @@ export interface AccountFieldsInterface {
   walletLocator?: string;
 }
 
-export interface AccountSettingsInterface extends AccountFieldsInterface, AccountRootFlagsKeysInterface {}
+export interface AccountSettingsInterface extends AccountFieldsInterface, AccountRootFlagsKeysInterface { }
 
 /**
  * @returns {AccountSettingsInterface} like
@@ -237,12 +237,7 @@ export function parseAccountFields(
   const settings: AccountFieldsInterface = {};
 
   if (Object.prototype.hasOwnProperty.call(accountInfo, "signer_lists")) {
-    if (
-      // eslint-disable-next-line no-bitwise
-      accountInfo.Flags & AccountRootFlagsKeys.disableMaster &&
-      BLACKHOLE_ACCOUNTS.includes(accountInfo.RegularKey as string) &&
-      accountInfo.signer_lists?.length === 0
-    ) {
+    if (isBlackholed(accountInfo)) {
       settings.blackholed = true;
     } else if (!options.excludeFalse) {
       settings.blackholed = false;
@@ -270,6 +265,33 @@ export function parseAccountFields(
   }
 
   return settings;
+}
+
+function isBlackholed(accountInfo: AccountInfoDataResponse): boolean {
+  // return false if the account does not have the disableMaster flag set
+  // eslint-disable-next-line no-bitwise
+  if (!(accountInfo.Flags & AccountRootFlagsKeys.disableMaster)) {
+    return false;
+  }
+
+  // return false if regular key is not a blackhole account
+  if (!BLACKHOLE_ACCOUNTS.includes(accountInfo.RegularKey as string)) {
+    return false;
+  }
+
+  if (!accountInfo.signer_lists) {
+    return false;
+  }
+
+  return accountInfo.signer_lists.every(({ SignerEntries, SignerQuorum }) => {
+    let availableWeight = 0;
+    for (const { SignerEntry } of SignerEntries) {
+      if (!BLACKHOLE_ACCOUNTS.includes(SignerEntry.Account)) {
+        availableWeight += SignerEntry.SignerWeight;
+      }
+    }
+    return availableWeight < SignerQuorum;
+  });
 }
 
 export function parseSignerListFlags(

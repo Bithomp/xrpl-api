@@ -99,6 +99,33 @@ describe("Client", () => {
           regularKey: "r9PfV3sQpKLWxccdg3HL2FXKxGW2orAcLE",
         });
       });
+
+      it("parses getSettings for blackholed account with signer lists", async function () {
+        const accountInfoData: any = await Client.getAccountInfoData("rBiGVAULtVEc2yMnop587w5pgiZ7EWAyUj", {
+          signerLists: true,
+        });
+        const result: any = Models.getSettings(accountInfoData, false);
+        expect(result).to.eql({
+          passwordSpent: false,
+          requireDestTag: false,
+          requireAuth: false,
+          depositAuth: false,
+          disallowXRP: false,
+          disableMaster: true,
+          noFreeze: false,
+          globalFreeze: false,
+          defaultRipple: false,
+          disallowIncomingNFTokenOffer: false,
+          disallowIncomingCheck: false,
+          disallowIncomingPayChan: false,
+          disallowIncomingTrustline: false,
+          tshCollect: true,
+          uriTokenIssuer: false,
+          disallowIncomingRemit: false,
+          blackholed: true,
+          regularKey: "rrrrrrrrrrrrrrrrrrrrBZbvji",
+        });
+      });
     });
   });
 
