@@ -15,7 +15,7 @@ export function toRippledAmount(amount: Amount | FormattedIssuedCurrencyAmount):
     }
 
     // if amount is IssuedCurrencyAmount use issuer, else if FormattedIssuedCurrencyAmount use counterparty
-    const issuer = (amount as FormattedIssuedCurrencyAmount).counterparty || (amount as IssuedCurrencyAmount).issuer;
+    const issuer = (amount as IssuedCurrencyAmount).issuer || (amount as FormattedIssuedCurrencyAmount).counterparty;
 
     return {
       currency: amount.currency,

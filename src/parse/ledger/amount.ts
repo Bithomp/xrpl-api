@@ -1,9 +1,9 @@
 import { dropsToXrp } from "../../common";
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount, Amount } from "../../types";
+import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, IssuedMPTAmount, Amount } from "../../types";
 
 import { getNativeCurrency } from "../../client";
 
-function parseAmount(amount: Amount): IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount {
+function parseAmount(amount: Amount): IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | IssuedMPTAmount {
   // convert drops to XRP object format
   if (typeof amount === "string") {
     return {

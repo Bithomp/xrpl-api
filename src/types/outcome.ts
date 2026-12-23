@@ -1,4 +1,4 @@
-import { FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount } from "./amounts";
+import { IssuedCurrencyAmount, IssuedMPTAmount } from "./amounts";
 import { LockedBalanceChanges } from "../parse/outcome/locked_balance_changes";
 import { BalanceChanges } from "../parse/outcome/balance_changes";
 
@@ -18,6 +18,6 @@ export type Outcome = {
   uritokenSellOfferChanges?: object;
   affectedObjects?: object;
   ammChanges?: object;
-  deliveredAmount?: FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount;
+  deliveredAmount?: IssuedCurrencyAmount | IssuedMPTAmount;
   timestamp?: string;
 };

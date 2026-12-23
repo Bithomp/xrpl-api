@@ -1,6 +1,6 @@
 {
   "name": "@bithomp/xrpl-api",
-  "version": "3.8.31",
+  "version": "4.0.0",
   "description": "A Bithomp JavaScript/TypeScript library for interacting with the XRP Ledger",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -11,7 +11,7 @@
     "url": "git+https://github.com/Bithomp/xrpl-api.git"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.20.0"
   },
   "keywords": [
     "xrpl",
@@ -39,7 +39,7 @@
   "scripts": {
     "test": "node ./node_modules/mocha/bin/mocha --reporter dot",
     "build": "tsc",
-    "format": "prettier --write \"src/**/*.ts\" \"src/**/*.js\"",
+    "format": "prettier --write \"src/**/*.{ts,js}\"",
     "lint": "eslint",
     "prepare": "npm run build",
     "prepublishOnly": "npm test && npm run lint",
@@ -52,16 +52,16 @@
   ],
   "dependencies": {
     "@noble/ed25519": "^3.3.0",
-    "@noble/hashes": "^2.5.0",
+    "@noble/hashes": "^2.5.1",
     "@noble/secp256k1": "^3.3.0",
     "axios": "^1.22.0",
     "base-x": "^5.0.1",
     "bignumber.js": "^11.1.5",
     "lodash": "^4.18.1",
-    "ripple-address-codec": "5.0.1",
-    "ripple-binary-codec": "2.11.1",
-    "ripple-keypairs": "3.1.0",
-    "xrpl": "5.4.0"
+    "ripple-address-codec": "6.0.0",
+    "ripple-binary-codec": "3.0.0",
+    "ripple-keypairs": "4.0.0",
+    "xrpl": "6.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -83,6 +83,7 @@
     "eslint-plugin-promise": "^7.3.0",
     "mocha": "^12.0.3",
     "nconf": "^0.13.0",
+    "prettier": "3.10.3",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"

@@ -4,7 +4,7 @@ import { TransactionJSON } from "../types";
 import {
   IssuedCurrencyAmount,
   FormattedIssuedCurrencyAmount,
-  FormattedIssuedMPTAmount,
+  IssuedMPTAmount,
   Adjustment,
   MaxAdjustment,
   MinAdjustment,
@@ -61,7 +61,7 @@ function isXRPToXRPPayment(payment: Payment): boolean {
 }
 
 function isIOUWithoutCounterparty(
-  amount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount
+  amount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | IssuedMPTAmount
 ): boolean {
   if (typeof amount === "object") {
     if ("currency" in amount && amount.currency !== getNativeCurrency() && amount.currency !== "drops") {
@@ -96,7 +96,7 @@ function applyAnyCounterpartyEncoding(payment: Payment): void {
   });
 }
 
-function createMaximalAmount(amount: FormattedIssuedCurrencyAmount): FormattedIssuedCurrencyAmount {
+function createMaximalAmount(amount: IssuedCurrencyAmount): IssuedCurrencyAmount {
   const maxXRPValue = "100000000000";
 
   // Equivalent to '9999999999999999e80' but we cannot use that because sign()

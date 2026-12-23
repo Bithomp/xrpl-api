@@ -1,5 +1,5 @@
 import { FormattedBaseSpecification } from "./specification";
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount } from "./amounts";
+import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, IssuedMPTAmount } from "./amounts";
 
 export type FormattedAccountDeleteSpecification = {
   source?: FormattedSourceAddress;
@@ -8,7 +8,7 @@ export type FormattedAccountDeleteSpecification = {
 
 export type FormattedSourceAddress = {
   address: string;
-  maxAmount?: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount;
+  maxAmount?: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | IssuedMPTAmount;
   tag?: number;
 };
 

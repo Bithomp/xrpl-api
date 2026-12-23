@@ -1,5 +1,5 @@
 import { FormattedBaseSpecification } from "./specification";
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount } from "./amounts";
+import { IssuedCurrencyAmount, IssuedMPTAmount } from "./amounts";
 import { FormattedSourceAddress, FormattedDestinationAddress } from "./account";
 
 export type FormattedCheckCancelSpecification = {
@@ -14,13 +14,13 @@ export type FormattedCheckCashSpecification = {
   // (Optional) redeem the Check for exactly this amount, if possible.
   // The currency must match that of the `SendMax` of the corresponding
   // `CheckCreate` transaction.
-  amount?: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount | string;
+  amount?: IssuedCurrencyAmount | IssuedMPTAmount | string;
 
   // (Optional) redeem the Check for at least this amount and
   // for as much as possible.
   // The currency must match that of the `SendMax` of the corresponding
   // `CheckCreate` transaction.
-  deliverMin?: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount | string;
+  deliverMin?: IssuedCurrencyAmount | IssuedMPTAmount | string;
 
   // *must* include either Amount or DeliverMin, but not both.
 } & FormattedBaseSpecification;
@@ -31,7 +31,7 @@ export type FormattedCheckCreateSpecification = {
 
   // amount the check is allowed to debit the sender,
   // including transfer fees on non-XRP currencies.
-  sendMax?: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount | string;
+  sendMax?: IssuedCurrencyAmount | IssuedMPTAmount | string;
 
   // (Optional) time in seconds since the Ripple Epoch.
   expiration?: string | number;

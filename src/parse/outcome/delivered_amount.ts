@@ -2,13 +2,13 @@ import BigNumber from "bignumber.js";
 import { getNativeCurrency } from "../../client";
 import { parseImportBlob } from "../ledger/import";
 import parseAmount from "../ledger/amount";
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount } from "../../types";
+import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, IssuedMPTAmount } from "../../types";
 import { BalanceChanges, parseBalanceChanges } from "./balance_changes";
 
 function parseDeliveredAmount(
   tx: any,
   balanceChanges: BalanceChanges
-): IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount | undefined {
+): IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | IssuedMPTAmount | undefined {
   // Transactions may use either field name depending on the server/API source.
   const metadata = tx.meta || tx.metaData;
   if (!metadata || metadata.TransactionResult !== "tesSUCCESS") {

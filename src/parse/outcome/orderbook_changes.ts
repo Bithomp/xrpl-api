@@ -10,7 +10,6 @@ import parseOfferFlags from "../ledger/offer-flags";
 import {
   IssuedCurrencyAmount,
   FormattedAmount,
-  FormattedIssuedCurrencyAmount,
   OfferFlagsKeysInterface,
 } from "../../types";
 
@@ -84,8 +83,8 @@ function parseOrderStatus(node: NormalizedNode): string | undefined {
 }
 
 function calculateDelta(
-  finalAmount: FormattedIssuedCurrencyAmount,
-  previousAmount: FormattedIssuedCurrencyAmount
+  finalAmount: IssuedCurrencyAmount,
+  previousAmount: IssuedCurrencyAmount
 ): string {
   if (previousAmount) {
     const finalValue = new BigNumber(finalAmount.value);

@@ -1,8 +1,7 @@
-import _ from "lodash";
 import BigNumber from "bignumber.js";
 import { Node, PaymentFlags, TransactionMetadata } from "xrpl";
 import { ledgerTimeToISO8601 } from "../models";
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, FormattedIssuedMPTAmount } from "../types";
+import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount, IssuedMPTAmount } from "../types";
 import { getNativeCurrency } from "../client";
 
 type NormalizedNode = {
@@ -22,7 +21,7 @@ type NormalizedNode = {
  * The quality, as stored in the last 64 bits of a directory index, is stored as
  * the quotient of TakerPays/TakerGets. It uses drops (1e-6 XRP) for XRP values.
  */
-function adjustQualityForXRP(quality: string, takerGetsCurrency: string | null, takerPaysCurrency: string | null) : string {
+function adjustQualityForXRP(quality: string, takerGetsCurrency: string | null, takerPaysCurrency: string | null): string {
   // quality = takerPays.value/takerGets.value
   // using drops (1e-6 XRP) for XRP values
   const numeratorShift = takerPaysCurrency === getNativeCurrency() ? -6 : 0;
@@ -53,18 +52,25 @@ function isPartialPayment(tx: any) {
 }
 
 function removeGenericCounterparty(
-  amount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount,
+  amount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount | IssuedMPTAmount,
   address: string
-): FormattedIssuedCurrencyAmount | FormattedIssuedMPTAmount {
-  // @deprecated, use issuer
-  if ("counterparty" in amount) {
-    return amount.counterparty === address ? _.omit(amount, "counterparty") : amount;
-  }
-  if ("issuer" in amount) {
-    return amount.issuer === address ? _.omit(amount, "issuer") : amount;
+): IssuedCurrencyAmount | IssuedMPTAmount {
+  const removeIssuer = "issuer" in amount && amount.issuer === address;
+  const removeCounterparty = "counterparty" in amount && amount.counterparty === address;
+  if (!removeIssuer && !removeCounterparty) {
+    return amount;
   }
 
-  return amount;
+  // parseAmount can include both issuer and its deprecated alias.
+  const result: IssuedCurrencyAmount & FormattedIssuedCurrencyAmount = { ...amount };
+  if (removeIssuer) {
+    delete result.issuer;
+  }
+  if (removeCounterparty) {
+    delete result.counterparty;
+  }
+
+  return result;
 }
 
 function normalizeNode(affectedNode: Node): NormalizedNode {

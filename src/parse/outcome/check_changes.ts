@@ -6,18 +6,18 @@ import { parseDestination } from "../ledger/destination";
 import { NormalizedNode, normalizeNode } from "../utils";
 import { ledgerTimeToUnixTime } from "../../models";
 import { FormattedSourceAddress, FormattedDestinationAddress } from "../../types/account";
-import { IssuedCurrencyAmount, FormattedIssuedMPTAmount } from "../../types/amounts";
+import { IssuedCurrencyAmount, IssuedMPTAmount } from "../../types/amounts";
 
 interface FormattedCheckSummaryInterface {
   status?: "created" | "modified" | "deleted";
   checkID: string;
   source?: FormattedSourceAddress;
   destination?: FormattedDestinationAddress;
-  sendMax: IssuedCurrencyAmount | FormattedIssuedMPTAmount;
+  sendMax: IssuedCurrencyAmount | IssuedMPTAmount;
   expiration?: number;
   invoiceID?: string;
   sequence?: number;
-  sendMaxChange?: IssuedCurrencyAmount | FormattedIssuedMPTAmount;
+  sendMaxChange?: IssuedCurrencyAmount | IssuedMPTAmount;
   previousTxnID?: string;
 }
 

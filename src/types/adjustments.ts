@@ -1,19 +1,19 @@
-import { IssuedCurrencyAmount, FormattedIssuedCurrencyAmount } from "./amounts";
+import { IssuedCurrencyAmount } from "./amounts";
 
 export type Adjustment = {
   address: string;
-  amount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount; // @deprecated FormattedIssuedCurrencyAmount
+  amount: IssuedCurrencyAmount;
   tag?: number;
 };
 
 export type MaxAdjustment = {
   address: string;
-  maxAmount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount; // @deprecated FormattedIssuedCurrencyAmount
+  maxAmount: IssuedCurrencyAmount;
   tag?: number;
 };
 
 export type MinAdjustment = {
   address: string;
-  minAmount: IssuedCurrencyAmount | FormattedIssuedCurrencyAmount; // @deprecated FormattedIssuedCurrencyAmount
+  minAmount: IssuedCurrencyAmount;
   tag?: number;
 };
