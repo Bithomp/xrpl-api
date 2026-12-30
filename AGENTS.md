@@ -31,16 +31,19 @@ and MPT normalization. Adjust the file list to match the change.
 ```sh
 npm run build
 npm run lint
-./node_modules/.bin/mocha --no-config --require ts-node/register --timeout 5000 \
-  test/app_loader_definitions.test.ts \
-  test/ledger/account_namespace_pagination.test.ts \
-  test/ledger/fee.batch.test.ts \
-  test/models/account_info.test.ts \
-  test/parse/mptoken_normalize.test.ts
+npm test -- --no-config --timeout 5000 \
+  .test-build/test/app_loader_definitions.test.js \
+  .test-build/test/ledger/account_namespace_pagination.test.js \
+  .test-build/test/ledger/fee.batch.test.js \
+  .test-build/test/models/account_info.test.js \
+  .test-build/test/parse/mptoken_normalize.test.js
 ```
 
+- `npm test` rebuilds `.test-build/` before running Mocha. Use `npm run build:test`
+  to compile without running tests. For watch mode, run `npm run build:test -- --watch`
+  alongside Mocha watching the compiled files.
 - Keep `--no-config` for isolated runs. Otherwise `.mocharc.json` loads
-  `test/**/*.test.ts` even with a file argument or `--grep`. Inspect imports and
+  `.test-build/test/**/*.test.js` even with a file argument or `--grep`. Inspect imports and
   hooks before adding files. For example, `test/models/transaction.test.ts`
   connects to mainnet.
 - Add a focused regression test for behavior changes. Prefer mocked connections

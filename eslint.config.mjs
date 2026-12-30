@@ -15,6 +15,7 @@ const compat = new FlatCompat({
 });
 
 export default [
+  { ignores: [".test-build/"] },
   ...compat.extends("prettier"),
   {
     files: ["src/**/*.ts", "test/**/*.ts"],

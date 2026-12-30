@@ -110,6 +110,7 @@ dist
 .DS_Store
 
 lib
+/.test-build/
 config/test.json
 
 test/ledger/account_nfts.live.test.ts

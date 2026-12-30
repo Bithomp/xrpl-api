@@ -2,8 +2,16 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "rootDir": "..",
-    "noEmit": true,
-    "types": ["node", "mocha"]
+    "outDir": "../.test-build",
+    "declaration": false,
+    "noEmitOnError": true,
+    "sourceMap": true
   },
-  "include": ["./**/*.ts", "../src/**/*.ts"]
+  "include": [
+    "./**/*.ts",
+    "../src/**/*.ts",
+    "./examples/**/*.json",
+    "./fixtures/**/*.json",
+    "../config/xahau_definitions.json"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "@bithomp/xrpl-api",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "A Bithomp JavaScript/TypeScript library for interacting with the XRP Ledger",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -37,8 +37,9 @@
   },
   "homepage": "https://github.com/Bithomp/xrpl-api#readme",
   "scripts": {
-    "test": "node ./node_modules/mocha/bin/mocha --reporter dot",
-    "build": "tsc",
+    "test": "npm run build:test && node --enable-source-maps ./node_modules/mocha/bin/mocha --reporter dot",
+    "build": "node ./node_modules/@typescript/native/bin/tsc",
+    "build:test": "node -e \"require('node:fs').rmSync('.test-build', { recursive: true, force: true })\" && npm run build -- --project test",
     "format": "prettier --write \"src/**/*.{ts,js}\"",
     "lint": "eslint",
     "prepare": "npm run build",
@@ -54,7 +55,7 @@
     "@noble/ed25519": "^3.3.0",
     "@noble/hashes": "^2.5.1",
     "@noble/secp256k1": "^3.3.0",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "base-x": "^5.0.1",
     "bignumber.js": "^11.1.5",
     "lodash": "^4.18.1",
@@ -72,8 +73,9 @@
     "@types/mocha": "^10.0.10",
     "@types/nconf": "^0.10.7",
     "@types/node": "^26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@typescript/native": "npm:typescript@7.1.2",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
     "eslint": "^10.17.0",
@@ -83,10 +85,7 @@
     "eslint-plugin-promise": "^7.3.0",
     "mocha": "^12.0.3",
     "nconf": "^0.13.0",
-    "prettier": "3.10.3",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
+    "prettier": "3.10.3"
   },
   "allowScripts": {
     "fsevents@2.3.3": true,

@@ -1,12 +1,10 @@
 {
   "diff": true,
-  "extension": ["ts"],
-  "spec": "test/**/*.test.ts",
-  "require": "ts-node/register",
+  "extension": ["js"],
+  "spec": ".test-build/test/**/*.test.js",
   "reporter": "spec",
   "slow": 500,
   "timeout": 5000,
   "recursive": true,
-  "watch-files": ["src/**/*.ts", "test/**/*.ts"],
-  "watch-ignore": ["test/node_modules/**/*", "test/vendor/**/*"]
+  "watch-files": [".test-build/src/**/*.js", ".test-build/test/**/*.js", ".test-build/**/*.json"]
 }
